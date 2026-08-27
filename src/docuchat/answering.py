@@ -93,5 +93,5 @@ def generate_grounded_answer(
 
 
 def _content_words(text: str) -> set[str]:
-    return {word for word in (token.lower() for token in _WORD.findall(text)) if word not in _STOP_WORDS}
-
+    words = (token.lower() for token in _WORD.findall(text))
+    return {word for word in words if word not in _STOP_WORDS}

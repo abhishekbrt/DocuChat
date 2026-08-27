@@ -34,4 +34,3 @@ class GroundedAnswer:
 
     text: str
     hits: tuple[SearchHit, ...]
-

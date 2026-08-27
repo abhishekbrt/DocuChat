@@ -79,4 +79,3 @@ def _as_normalized_matrix(vectors: np.ndarray) -> np.ndarray:
     matrix = np.ascontiguousarray(matrix)
     faiss.normalize_L2(matrix)
     return matrix
-

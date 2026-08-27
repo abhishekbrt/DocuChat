@@ -49,4 +49,3 @@ def _clean_text(text: str) -> str:
     """Collapse PDF layout whitespace into text suitable for retrieval."""
 
     return " ".join(text.replace("\x00", " ").split())
-

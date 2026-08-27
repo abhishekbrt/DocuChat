@@ -16,4 +16,3 @@ class Settings(BaseSettings):
     top_k: int = Field(default=4, ge=1, le=20)
     minimum_score: float = Field(default=0.15, ge=-1.0, le=1.0)
     max_upload_mb: int = Field(default=15, ge=1, le=200)
-

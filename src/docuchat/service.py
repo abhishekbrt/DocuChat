@@ -91,4 +91,3 @@ class DocumentService:
 
         with self._lock:
             return len(self._documents)
-

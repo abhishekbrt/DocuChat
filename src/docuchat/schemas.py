@@ -30,4 +30,3 @@ class AnswerResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     indexed_documents: int
-

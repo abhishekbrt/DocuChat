@@ -1,7 +1,8 @@
 """FastAPI application and HTTP routes."""
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated, AsyncIterator
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile, status
 
@@ -119,9 +120,10 @@ def create_app(
     return app
 
 
-def _get_service(request: Request) -> DocumentService:
+async def _get_service(request: Request) -> DocumentService:
+    """Return process-local state without an unnecessary thread-pool hop."""
+
     return request.app.state.document_service
 
 
 app = create_app()
-

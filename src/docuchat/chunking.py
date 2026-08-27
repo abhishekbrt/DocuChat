@@ -3,9 +3,7 @@
 from docuchat.domain import PageText, Passage
 
 
-def chunk_pages(
-    pages: list[PageText], chunk_size: int = 120, overlap: int = 25
-) -> list[Passage]:
+def chunk_pages(pages: list[PageText], chunk_size: int = 120, overlap: int = 25) -> list[Passage]:
     """Split each page into overlapping word windows.
 
     Chunks never cross page boundaries, which keeps every citation exact.
@@ -38,4 +36,3 @@ def chunk_pages(
                 break
 
     return passages
-
