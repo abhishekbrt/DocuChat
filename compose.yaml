@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        EMBEDDING_MODEL: all-MiniLM-L6-v2
+    ports:
+      - "8000:8000"
+    environment:
+      DOCUCHAT_MAX_UPLOAD_MB: 15
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
